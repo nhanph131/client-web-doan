@@ -97,7 +97,7 @@ const HistoryTrack = (props) => {
         <List
           loading={loading}
           itemLayout="horizontal"
-          dataSource={songs}
+          dataSource={(Array.isArray(songs) ? songs : []).slice(0, 5)}
           split={false} 
           renderItem={(item) => (
             <List.Item style={{ padding: '8px 0', border: 'none' }}>
@@ -107,7 +107,7 @@ const HistoryTrack = (props) => {
                   <Avatar 
                     shape="square" 
                     size={50} 
-                    src={`${import.meta.env.VITE_BACKEND_URL}/images/${item?.image}` || '../../public/default_mp3.jpg'} 
+                    src={`${import.meta.env.VITE_BACKEND_URL}${item?.image}` || '../../public/default_mp3.jpg'} 
                     style={{ minWidth: 50, objectFit: 'cover' }} 
                   />
                 </Link>

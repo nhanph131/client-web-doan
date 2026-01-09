@@ -176,7 +176,7 @@ export const fetchSongsByUser = async (userId) => {
     } catch (err) {
         console.error("Error fetching user songs:", err);
         return [];
-    }
+    } 
 };
 export const uploadSong = async (formData) => {
     const urlBackend = `/api/upload`;

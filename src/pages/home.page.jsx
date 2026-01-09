@@ -73,7 +73,7 @@ const Home = () => {
   };
 
   const getSubtitle = (item) => {
-     if (item.description && item.description.trim() !== "" && item.description !== "Unknown Artist") return item.description;
+     if (item.description && item.description.trim() !== "" && item.description !== "Unknown Artist") return item.description; 
      if (item.uploader?.name) return item.uploader.name;
      return "Unknown Artist";
   };

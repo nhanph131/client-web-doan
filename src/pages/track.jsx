@@ -1,8 +1,8 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Container from "../components/container";
 import WaveTrack from "../components/track/wave.track";
 import { useParams } from "react-router-dom";
-import { checkSongLikeStatus, fetchCommentById, fetchSongById } from "../services/api";
+import { checkSongLikeStatus, fetchCommentById, fetchSongById, updateHistoryAPI } from "../services/api";
 import { useAuthContext } from "../contexts/auth.context"; //
 import AddToPlaylistModal from "../components/Library/AddToPlaylistModal";
 
@@ -17,6 +17,8 @@ const  TrackPage =  ()  =>  {
     const [comments,setComments] = useState(null);
     const [isLiked, setIsLiked] = useState(false);
     const [addPlaylistTrackId, setAddPlaylistTrackId] = useState(null);
+    const { auth } = useAuthContext(); // (may be unused)
+    const historyCalledRef = useRef(false);
 
     const checkLikeStatus = async (songId) => {
         try {
@@ -53,6 +55,18 @@ const  TrackPage =  ()  =>  {
 
         checkLikeStatus(id);
     },[]);
+
+    // Call add-to-history when entering this page
+    useEffect(() => {
+        if (historyCalledRef.current) return;
+        historyCalledRef.current = true;
+        if (!id) return;
+        updateHistoryAPI(id).catch((err) => {
+            console.log("Update history failed (may be unauthenticated):", err?.message || err);
+        });
+    }, [id]);
+
+    // (history API call removed per revert)
     
     // 2. Hàm xử lý tải file
     const handleDownload = async () => {
